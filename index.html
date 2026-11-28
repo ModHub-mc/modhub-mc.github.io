@@ -206,6 +206,11 @@ html{scroll-behavior:smooth}
 /* ---------- scroll progress, in blocks ---------- */
 .prog{position:fixed;left:0;right:0;top:0;height:4px;z-index:100;pointer-events:none;clip-path:inset(0 calc((1 - var(--sp,0)) * 100%) 0 0);
   background:linear-gradient(90deg,#d7263d,#ff6b7d 60%,#ffd1d7);-webkit-mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 17px);mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 17px)}
+/* features: each card rises and settles as you scroll, its block tilting upright and lighting up */
+.feat.fx-feat{animation:none!important;opacity:var(--fo,0);transform:translateY(calc((1 - var(--fp,0)) * 70px)) scale(calc(.94 + .06 * var(--fp,0)));filter:blur(calc((1 - var(--fp,0)) * 6px));will-change:transform,opacity}
+.feat.fx-feat .ico{transform:rotate(calc((1 - var(--fp,0)) * -18deg)) scale(calc(.8 + .2 * var(--fp,0)))}
+.feat.fx-feat .ico span{box-shadow:0 0 calc(var(--fp,0) * 18px) currentColor;transition:box-shadow .3s}
+.feat.fx-feat:hover .ico{transform:rotate(-8deg) scale(1.12)}
 @media (prefers-reduced-motion:reduce){
   .reel{height:auto;padding:80px 0}.reel-stick{position:static;height:auto}
   .reel-h,.reel-sub{opacity:1;transform:none}.reel-win{transform:none;opacity:1}
@@ -213,6 +218,7 @@ html{scroll-behavior:smooth}
   .strip-row{transform:none}.shield-line,.shield-tick{stroke-dashoffset:0}
   .tour-screens video{transition:none}
   .cubes,.blocks,.pull,.prog{display:none}
+  .feat.fx-feat{opacity:1;transform:none;filter:none}.feat.fx-feat .ico{transform:none}
   .kin-row{transform:none}
   .scanpill.done i{transform:none}
 }
@@ -704,12 +710,12 @@ html{scroll-behavior:smooth}
             <div><b>Open source</b><small>Anyone can read exactly what ModHub does.</small></div>
             <a href="https://github.com/stefantay25-ux/modhub">Read the code</a>
           </div>
-          <p class="scanfoot"><span id="scanDate">Scanned on 28 November 2026.</span> <a id="scanLog" href="https://github.com/stefantay25-ux/modhub/actions/runs/46140744062">See the full scan log</a></p>
+          <p class="scanfoot"><span id="scanDate">Scanned on 28 November 2026.</span> <a id="scanLog" href="https://github.com/stefantay25-ux/modhub/actions/runs/46142431295">See the full scan log</a></p>
         </div>
         <details class="sums">
           <summary>Check your download is the real one</summary>
           <p>Compare your file's SHA-256 checksum with this list. On Windows, run <code>certutil -hashfile ModHub.exe SHA256</code> in a terminal. On a Mac, run <code>shasum -a 256 ModHub-mac.zip</code>.</p>
-          <div id="sumList"><div class="sum"><b>ModHub-linux.tar.gz</b><code>1dc808319796fb39a219fc441df5f8a69379ce0bdd53c7ac773882fd012d940c</code><button type="button" data-copy="1dc808319796fb39a219fc441df5f8a69379ce0bdd53c7ac773882fd012d940c">Copy</button></div><div class="sum"><b>ModHub-mac-intel.zip</b><code>e7171bffd9da9a3020389893e7683e99675f33713b3a41d013e7311d8eac2fba</code><button type="button" data-copy="e7171bffd9da9a3020389893e7683e99675f33713b3a41d013e7311d8eac2fba">Copy</button></div><div class="sum"><b>ModHub-mac.zip</b><code>6e5dcbfb40c36372fd19501212c2374deff3495d5eca1d433259cce7d843382d</code><button type="button" data-copy="6e5dcbfb40c36372fd19501212c2374deff3495d5eca1d433259cce7d843382d">Copy</button></div><div class="sum"><b>ModHub.exe</b><code>531a891a00ce06a1d520cf67f4dae18889ec04ccae5f5462419fe1cbc084db24</code><button type="button" data-copy="531a891a00ce06a1d520cf67f4dae18889ec04ccae5f5462419fe1cbc084db24">Copy</button></div></div>
+          <div id="sumList"><div class="sum"><b>ModHub-linux.tar.gz</b><code>e37de57af18d21b2f782e3bd09357cbac9eff8bfa14b5a9832bc3d7e5a4d7de8</code><button type="button" data-copy="e37de57af18d21b2f782e3bd09357cbac9eff8bfa14b5a9832bc3d7e5a4d7de8">Copy</button></div><div class="sum"><b>ModHub-mac-intel.zip</b><code>843c46b491b4c72cd9291e02f21f324de8efdac37fa469300027f67895e41653</code><button type="button" data-copy="843c46b491b4c72cd9291e02f21f324de8efdac37fa469300027f67895e41653">Copy</button></div><div class="sum"><b>ModHub-mac.zip</b><code>03b2d2ffb70f6aa9b9105502aaa79081499db5da815ef06f48a411b369ba1e00</code><button type="button" data-copy="03b2d2ffb70f6aa9b9105502aaa79081499db5da815ef06f48a411b369ba1e00">Copy</button></div><div class="sum"><b>ModHub.exe</b><code>965bd27243e1385d301df809e292987fc1e86d70008379142cdf1d7cb8e7b9db</code><button type="button" data-copy="965bd27243e1385d301df809e292987fc1e86d70008379142cdf1d7cb8e7b9db">Copy</button></div></div>
         </details>
         <p class="safe-note">The first time you open ModHub, Windows or macOS may warn you about it. That's because ModHub isn't signed with a paid certificate yet, not because anything was found. The questions below show how to get past it.</p>
       </div>
@@ -965,6 +971,12 @@ html{scroll-behavior:smooth}
       el.addEventListener("mouseleave", function () { el.style.transform = ""; });
     });
   }
+  // features: scroll-linked rise, staggered across the grid
+  var feats = [].slice.call(document.querySelectorAll(".feat"));
+  if (!reduce) feats.forEach(function (f) {
+    f.classList.add("fx-feat");
+    var sp = f.querySelector(".ico span"); if (sp) sp.style.color = getComputedStyle(sp).backgroundColor;
+  });
   var reel = document.querySelector(".reel"), words = document.querySelector(".words"),
       strip = document.querySelector(".strip"), safety = document.querySelector(".safety");
   function frame() {
@@ -978,6 +990,16 @@ html{scroll-behavior:smooth}
       var f = safety.getBoundingClientRect(), k = clamp((vh - f.top) / (vh * .75));
       safety.style.setProperty("--t", k.toFixed(3));
       safety.style.setProperty("--k", clamp((k - .65) / .35).toFixed(3));
+    }
+    // features
+    if (feats.length && !reduce) {
+      var gridTop = feats[0].parentElement.getBoundingClientRect().left;
+      feats.forEach(function (f) {
+        var r = f.getBoundingClientRect(), col = Math.round((r.left - gridTop) / Math.max(r.width, 1));
+        var start = vh * (.98 - col * .05), end = vh * (.62 - col * .05);
+        var p = clamp((start - r.top) / (start - end)), e = 1 - Math.pow(1 - p, 3);
+        f.style.setProperty("--fp", e.toFixed(3)); f.style.setProperty("--fo", clamp(p * 1.6).toFixed(3));
+      });
     }
     // floating blocks
     cubes.forEach(function (c) {
