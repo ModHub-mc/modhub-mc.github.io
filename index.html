@@ -1150,7 +1150,6 @@ html{scroll-behavior:smooth}
     c.innerHTML = '<div class="cube-in"><b ' + u(t[0]) + '></b><b ' + u(t[0]) + '></b><b ' + u(t[0]) + '></b><b ' + u(t[0]) + '></b><b ' + u(t[1]) + '></b><b ' + u(t[2]) + '></b></div>';
     return { el: c.firstChild, sec: c.parentElement.parentElement, sp: +c.dataset.speed || .3, spin: +c.dataset.spin || 1, ph: Math.random() * 360 };
   });
-  var prog = document.createElement("div"); prog.className = "prog"; prog.setAttribute("aria-hidden", "true"); document.body.appendChild(prog);
   var kin = document.querySelector(".kin"), vel = 0, lastY = scrollY;
   var wordSpans = [].slice.call(document.querySelectorAll(".words-p span:not(.ln)"));
   var shieldWrap = document.querySelector(".shield-wrap"), burst = false;
@@ -1244,8 +1243,6 @@ html{scroll-behavior:smooth}
       var d = r.top + r.height / 2 - vh / 2;
       c.el.style.transform = "translate3d(0," + (-d * c.sp * .45).toFixed(1) + "px,0) rotateX(" + (-24 + d * c.spin * .05).toFixed(1) + "deg) rotateY(" + (c.ph + d * c.spin * .28).toFixed(1) + "deg)";
     });
-    // scroll progress
-    var docH = document.documentElement.scrollHeight - vh; prog.style.setProperty("--sp", clamp(scrollY / docH).toFixed(4));
     // mod names: position from scroll, lean from scroll speed
     vel = vel * .82 + (scrollY - lastY) * .18; lastY = scrollY;
     if (kin) {
