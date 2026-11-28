@@ -93,7 +93,7 @@ html{scroll-behavior:smooth}
 .words-p span:not(.ln){opacity:clamp(.14,calc(var(--p,0) * var(--n) * 1.25 - var(--i) + 1),1);transition:opacity .15s linear}
 
 /* sideways screenshots */
-.strip{overflow:hidden;padding:30px 0 110px;display:flex;flex-direction:column;gap:22px}
+.strip{overflow:hidden;padding:90px 0 20px;display:flex;flex-direction:column;gap:22px}
 .strip-row{display:flex;gap:22px;width:max-content;transform:translateX(calc(-12vw + var(--dir) * (var(--p,0) - .5) * 34vw))}
 .strip-row:nth-child(2){margin-left:-28vw}
 .strip-row img{width:clamp(280px,34vw,520px);height:auto;border-radius:14px;border:1px solid #24242a;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
@@ -396,6 +396,13 @@ html{scroll-behavior:smooth}
 .fb-btns{display:flex;gap:10px;flex-wrap:wrap}
 .fb-go{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:11px;background:#d7263d;color:#fff;font-weight:700;font-size:15.5px;box-shadow:0 14px 30px -14px rgba(236,58,80,.85)}
 .fb-alt{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:11px;border:1px solid #37373f;color:#f3f1ef;font-weight:700;font-size:15.5px}
+
+/* ---------- one grid for every chapter: same left edge, same rhythm ---------- */
+#how,#features,#new,#themes,#fixdemo,#compare,#safety,#faq,#download{box-sizing:border-box!important;max-width:1264px!important;margin-left:auto!important;margin-right:auto!important;padding-left:32px!important;padding-right:32px!important;padding-top:130px!important;padding-bottom:0!important}
+#how .sec-h,#features .sec-h,#new .sec-h,#themes .sec-h,#fixdemo .sec-h,#compare .sec-h,#safety .sec-h,#faq .sec-h{margin-left:0!important;padding-left:0!important}
+#compare{padding-top:40px!important}
+#download{padding-top:110px!important;padding-bottom:120px!important}
+@media (max-width:860px){#how,#features,#new,#themes,#fixdemo,#compare,#safety,#faq,#download{padding-left:20px!important;padding-right:20px!important;padding-top:90px!important}#compare{padding-top:20px!important}}
 </style>
 </head>
 <body>
@@ -412,10 +419,10 @@ html{scroll-behavior:smooth}
       ModHub
     </a>
     <div class="navlinks" style="display: flex; gap: 24px; font-size: 15px; flex-wrap: wrap; margin-left: auto; align-items: center">
+      <a href="#see" style="color: #a9a6ad">See it work</a>
       <a href="#features" style="color: #a9a6ad">Features</a>
       <a href="#new" style="color: #a9a6ad">Discover</a>
       <a href="#themes" style="color: #a9a6ad">Themes</a>
-            <a href="#see" style="color: #a9a6ad">See it work</a>
       <a href="#compare" style="color: #a9a6ad">Compare</a>
       <a href="#safety" style="color: #a9a6ad">Safety</a>
       <a href="#faq" style="color: #a9a6ad">Questions</a>
@@ -551,11 +558,32 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <!-- mod names that slide past and lean with your scroll speed -->
-  <section class="kin" data-scroll aria-label="Works with mods like these">
-    <div class="kin-row" style="--dir:-1"><span>Sodium</span><img src="media/icons/sodium.png" alt=""><span class="o">Iris Shaders</span><img src="media/icons/iris.png" alt=""><span>Lithium</span><img src="media/icons/lithium.png" alt=""><span class="o">Create</span><img src="media/icons/create.png" alt=""><span>Mod Menu</span><img src="media/icons/modmenu.png" alt=""><span class="o">FerriteCore</span><img src="media/icons/ferrite-core.png" alt=""><span>Sodium</span><img src="media/icons/sodium.png" alt=""><span class="o">Iris Shaders</span></div>
-    <div class="kin-row" style="--dir:1"><span class="o">Entity Culling</span><img src="media/icons/entityculling.png" alt=""><span>Fabric API</span><img src="media/icons/fabric-api.png" alt=""><span class="o">ImmediatelyFast</span><img src="media/icons/immediatelyfast.png" alt=""><span>Dynamic FPS</span><img src="media/icons/dynamic-fps.png" alt=""><span class="o">Entity Culling</span><img src="media/icons/entityculling.png" alt=""><span>Fabric API</span><img src="media/icons/fabric-api.png" alt=""><span class="o">ImmediatelyFast</span></div>
-  </section>
+  <!-- how it works -->
+  <div id="how" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px">
+    <h2 class="rv sec-h" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 50px; letter-spacing: -1.4px; margin: 0 0 48px">Three steps, then play.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+      
+        <div class="rv lift" style="background: #131316; border: 1px solid #1f1f25; border-radius: 18px; padding: 30px 28px 32px; border-top: 3px solid #d7263d">
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; color: #d7263d; margin-bottom: 18px; text-shadow: 0 0 30px #d7263d">1</div>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 8px">Add your mods</h3>
+          <p style="margin: 0; color: #a9a6ad; font-size: 15.5px">Import the mods folder you already play with, or find new ones in Discover.</p>
+        </div>
+      
+        <div class="rv lift" style="background: #131316; border: 1px solid #1f1f25; border-radius: 18px; padding: 30px 28px 32px; border-top: 3px solid #45b97c">
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; color: #45b97c; margin-bottom: 18px; text-shadow: 0 0 30px #45b97c">2</div>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 8px">Pick a version and launcher</h3>
+          <p style="margin: 0; color: #a9a6ad; font-size: 15.5px">Choose any Minecraft version, old or brand new, and where your mods should go.</p>
+        </div>
+      
+        <div class="rv lift" style="background: #131316; border: 1px solid #1f1f25; border-radius: 18px; padding: 30px 28px 32px; border-top: 3px solid #7cb8ff">
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; color: #7cb8ff; margin-bottom: 18px; text-shadow: 0 0 30px #7cb8ff">3</div>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 8px">Play</h3>
+          <p style="margin: 0; color: #a9a6ad; font-size: 15.5px">ModHub downloads everything, checks it all works together, and sets up your launcher.</p>
+        </div>
+      
+    </div>
+  </div>
+
 
   <!-- tour: the picture and its glow follow the text -->
   <section id="tour" class="tour" style="--glow:236,58,80">
@@ -613,19 +641,36 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <!-- screenshots that drift sideways as you scroll -->
-  <section class="strip" data-scroll aria-label="Screenshots of ModHub">
-    <div class="strip-row" style="--dir:-1">
-      <span class="shot" data-blocks><img src="media/library.webp" alt="The Library, with mods added from Modrinth" loading="lazy" width="1600" height="1000"></span>
-      <span class="shot" data-blocks><img src="media/installed.webp" alt="Four mods installed into Prism Launcher" loading="lazy" width="1600" height="1000"></span>
-      <span class="shot" data-blocks><img src="media/modpage.webp" alt="A mod's own page with pictures" loading="lazy" width="1600" height="1000"></span>
-      <span class="shot" data-blocks><img src="media/library.webp" alt="" loading="lazy" width="1600" height="1000"></span>
+  <!-- demo: an error, fixed -->
+  <section id="fixdemo" class="fixdemo" data-scroll>
+    <div class="fd-head">
+      <h2 class="sec-h">Watch it fix a crash.</h2>
+      <p class="fd-sub">The kind of error that usually means an evening of searching forums. ModHub reads it and sorts it out before you even press Play.</p>
     </div>
-    <div class="strip-row" style="--dir:1">
-      <span class="shot" data-blocks><img src="media/fixed.webp" alt="ModHub listing the three fixes it made" loading="lazy" width="1600" height="1000"></span>
-      <span class="shot" data-blocks><img src="media/discover.webp" alt="Discover, with picks that go with your mods" loading="lazy" width="1600" height="1000"></span>
-      <span class="shot" data-blocks><img src="media/theme-violet.webp" alt="ModHub in the light Violet theme" loading="lazy" width="1600" height="1000"></span>
-      <span class="shot" data-blocks><img src="media/fixed.webp" alt="" loading="lazy" width="1600" height="1000"></span>
+    <div class="fd-stage" aria-label="Animated example: a Minecraft mod error, fixed by ModHub step by step">
+      <div class="fd-err win" aria-hidden="true">
+        <div class="win-bar"><i></i><i></i><i></i><span>Minecraft</span></div>
+        <div class="fd-err-body">
+          <div class="fd-err-title"><span class="fd-x">!</span>Incompatible mods found!</div>
+          <ul>
+            <li>Mod <b>Create</b> requires <b>Flywheel</b>, which is missing.</li>
+            <li>Mod <b>Iris</b> 1.11 is incompatible with <b>Sodium</b> 0.9.</li>
+            <li><b>Neo Mod</b> is made for NeoForge, not Fabric.</li>
+          </ul>
+          <div class="fd-stamp">Fixed</div>
+        </div>
+      </div>
+      <div class="fd-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fd-fix win" aria-hidden="true">
+        <div class="win-bar"><i></i><i></i><i></i><span>ModHub</span></div>
+        <div class="fd-fix-body">
+          <div class="fd-fix-title">Fixing ModHub 26.4</div>
+          <div class="fd-step" data-s="1"><span class="fd-ic"></span>Added Flywheel</div>
+          <div class="fd-step" data-s="2"><span class="fd-ic"></span>Updated Iris to 1.12, which works with Sodium 0.9</div>
+          <div class="fd-step" data-s="3"><span class="fd-ic"></span>Turned off Neo Mod: no Fabric version yet</div>
+          <div class="fd-done">Ready to play</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -685,6 +730,12 @@ html{scroll-behavior:smooth}
       
     </div>
   </div>
+
+  <!-- mod names that slide past and lean with your scroll speed -->
+  <section class="kin" data-scroll aria-label="Works with mods like these">
+    <div class="kin-row" style="--dir:-1"><span>Sodium</span><img src="media/icons/sodium.png" alt=""><span class="o">Iris Shaders</span><img src="media/icons/iris.png" alt=""><span>Lithium</span><img src="media/icons/lithium.png" alt=""><span class="o">Create</span><img src="media/icons/create.png" alt=""><span>Mod Menu</span><img src="media/icons/modmenu.png" alt=""><span class="o">FerriteCore</span><img src="media/icons/ferrite-core.png" alt=""><span>Sodium</span><img src="media/icons/sodium.png" alt=""><span class="o">Iris Shaders</span></div>
+    <div class="kin-row" style="--dir:1"><span class="o">Entity Culling</span><img src="media/icons/entityculling.png" alt=""><span>Fabric API</span><img src="media/icons/fabric-api.png" alt=""><span class="o">ImmediatelyFast</span><img src="media/icons/immediatelyfast.png" alt=""><span>Dynamic FPS</span><img src="media/icons/dynamic-fps.png" alt=""><span class="o">Entity Culling</span><img src="media/icons/entityculling.png" alt=""><span>Fabric API</span><img src="media/icons/fabric-api.png" alt=""><span class="o">ImmediatelyFast</span></div>
+  </section>
 
   <!-- new in 3.0 -->
   <div id="new" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px 40px">
@@ -784,63 +835,19 @@ html{scroll-behavior:smooth}
     </div>
   </div>
 
-  <!-- how it works -->
-  <div id="how" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px">
-    <h2 class="rv sec-h" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 50px; letter-spacing: -1.4px; margin: 0 0 48px">Three steps, then play.</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-      
-        <div class="rv lift" style="background: #131316; border: 1px solid #1f1f25; border-radius: 18px; padding: 30px 28px 32px; border-top: 3px solid #d7263d">
-          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; color: #d7263d; margin-bottom: 18px; text-shadow: 0 0 30px #d7263d">1</div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 8px">Add your mods</h3>
-          <p style="margin: 0; color: #a9a6ad; font-size: 15.5px">Import the mods folder you already play with, or find new ones in Discover.</p>
-        </div>
-      
-        <div class="rv lift" style="background: #131316; border: 1px solid #1f1f25; border-radius: 18px; padding: 30px 28px 32px; border-top: 3px solid #45b97c">
-          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; color: #45b97c; margin-bottom: 18px; text-shadow: 0 0 30px #45b97c">2</div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 8px">Pick a version and launcher</h3>
-          <p style="margin: 0; color: #a9a6ad; font-size: 15.5px">Choose any Minecraft version, old or brand new, and where your mods should go.</p>
-        </div>
-      
-        <div class="rv lift" style="background: #131316; border: 1px solid #1f1f25; border-radius: 18px; padding: 30px 28px 32px; border-top: 3px solid #7cb8ff">
-          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; color: #7cb8ff; margin-bottom: 18px; text-shadow: 0 0 30px #7cb8ff">3</div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 8px">Play</h3>
-          <p style="margin: 0; color: #a9a6ad; font-size: 15.5px">ModHub downloads everything, checks it all works together, and sets up your launcher.</p>
-        </div>
-      
+  <!-- screenshots that drift sideways as you scroll -->
+  <section class="strip" data-scroll aria-label="Screenshots of ModHub">
+    <div class="strip-row" style="--dir:-1">
+      <span class="shot" data-blocks><img src="media/library.webp" alt="The Library, with mods added from Modrinth" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/installed.webp" alt="Four mods installed into Prism Launcher" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/modpage.webp" alt="A mod's own page with pictures" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/library.webp" alt="" loading="lazy" width="1600" height="1000"></span>
     </div>
-  </div>
-
-
-  <!-- demo: an error, fixed -->
-  <section id="fixdemo" class="fixdemo" data-scroll>
-    <div class="fd-head">
-      <h2 class="sec-h">Watch it fix a crash.</h2>
-      <p class="fd-sub">The kind of error that usually means an evening of searching forums. ModHub reads it and sorts it out before you even press Play.</p>
-    </div>
-    <div class="fd-stage" aria-label="Animated example: a Minecraft mod error, fixed by ModHub step by step">
-      <div class="fd-err win" aria-hidden="true">
-        <div class="win-bar"><i></i><i></i><i></i><span>Minecraft</span></div>
-        <div class="fd-err-body">
-          <div class="fd-err-title"><span class="fd-x">!</span>Incompatible mods found!</div>
-          <ul>
-            <li>Mod <b>Create</b> requires <b>Flywheel</b>, which is missing.</li>
-            <li>Mod <b>Iris</b> 1.11 is incompatible with <b>Sodium</b> 0.9.</li>
-            <li><b>Neo Mod</b> is made for NeoForge, not Fabric.</li>
-          </ul>
-          <div class="fd-stamp">Fixed</div>
-        </div>
-      </div>
-      <div class="fd-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M42 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="fd-fix win" aria-hidden="true">
-        <div class="win-bar"><i></i><i></i><i></i><span>ModHub</span></div>
-        <div class="fd-fix-body">
-          <div class="fd-fix-title">Fixing ModHub 26.4</div>
-          <div class="fd-step" data-s="1"><span class="fd-ic"></span>Added Flywheel</div>
-          <div class="fd-step" data-s="2"><span class="fd-ic"></span>Updated Iris to 1.12, which works with Sodium 0.9</div>
-          <div class="fd-step" data-s="3"><span class="fd-ic"></span>Turned off Neo Mod: no Fabric version yet</div>
-          <div class="fd-done">Ready to play</div>
-        </div>
-      </div>
+    <div class="strip-row" style="--dir:1">
+      <span class="shot" data-blocks><img src="media/fixed.webp" alt="ModHub listing the three fixes it made" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/discover.webp" alt="Discover, with picks that go with your mods" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/theme-violet.webp" alt="ModHub in the light Violet theme" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/fixed.webp" alt="" loading="lazy" width="1600" height="1000"></span>
     </div>
   </section>
 
