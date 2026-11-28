@@ -271,7 +271,68 @@ html{scroll-behavior:smooth}
 .cmp-note a{color:#ff8593}
 @media (max-width:860px){.compare{padding:80px 20px 20px}.compare .sec-h{font-size:34px}}
 
+
+/* ---------- compare: tools merge into one ---------- */
+.mrg{height:230vh;margin:-40px 0 40px}
+.mrg-stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.mrg-cap{position:relative;height:70px;width:100%;text-align:center;margin-bottom:10px}
+.mrg-h{position:absolute;inset:0;margin:0;font:800 clamp(34px,5.4vw,64px)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-1.6px;color:#f3f1ef;transition:none}
+.mrg-a{opacity:var(--ca,1);transform:translateY(calc((1 - var(--ca,1)) * -24px));filter:blur(calc((1 - var(--ca,1)) * 8px))}
+.mrg-b{opacity:var(--cb,0);transform:translateY(calc((1 - var(--cb,0)) * 24px)) scale(calc(.94 + var(--cb,0) * .06));filter:blur(calc((1 - var(--cb,0)) * 8px));background:linear-gradient(90deg,#ff8593,#ffd36e 50%,#7fe0a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mrg-stage{position:relative;width:min(1040px,94vw);height:min(62vh,560px)}
+.mt{position:absolute;left:50%;top:50%;width:290px;margin:-56px 0 0 -145px;background:#141418;border:1px solid #26262d;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);will-change:transform,opacity}
+.mt .win-bar{padding:9px 12px}
+.mt-body{display:flex;align-items:center;gap:12px;padding:15px 18px 18px;color:#c9c6cc;font-size:15.5px;line-height:1.35}
+.mt .cmp-ic{color:#ff8593;width:34px;height:34px;flex:none;background:#1d1d23}
+.mh{position:absolute;left:50%;top:50%;width:min(440px,88vw);transform:translate(-50%,-50%) scale(calc(.6 + var(--m,0) * .4));opacity:var(--m,0);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 calc(var(--m,0) * 90px) rgba(236,58,80,calc(var(--m,0) * .35));will-change:transform,opacity}
+.mh-list{list-style:none;margin:0;padding:16px 18px 18px}
+.mh-list li{display:flex;align-items:center;gap:12px;padding:10px 4px;color:#f3f1ef;font-size:16px;border-bottom:1px solid #1d1d22;opacity:.18;transition:opacity .35s}
+.mh-list li:last-child{border:0}
+.mh-list b{width:22px;height:22px;border-radius:50%;background:#2a2a31;display:grid;place-items:center;flex:none;transform:scale(.6);transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .3s,box-shadow .3s}
+.mh-list svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.mh-list li.on{opacity:1}.mh-list li.on b{transform:scale(1);background:#45b97c;box-shadow:0 0 14px rgba(69,185,124,.6)}.mh-list li.on svg{opacity:1}
+@media (max-width:860px){.mt{width:170px;margin:-44px 0 0 -85px}.mt-body{font-size:12.5px;padding:10px 12px 12px;gap:8px}.mt .cmp-ic{width:26px;height:26px}.mrg-cap{height:54px}}
+
+/* row icons, column sweep, hover */
+.cmp-ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#1b1b20;color:#c9c6cc;vertical-align:middle;margin-right:12px;flex:none;transition:background .3s,color .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.cmp-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cmp tbody th{display:table-cell}
+.cmp tbody th>span:last-child{vertical-align:middle}
+.cmp tbody tr{transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.2,1),background .25s}
+.cmp tbody tr:hover td,.cmp tbody tr:hover th{background:#18181d}
+.cmp tbody tr:hover td.cmp-me{background:rgba(215,38,61,.16)}
+.cmp tbody tr:hover .cmp-ic{background:#d7263d;color:#fff;transform:rotate(-8deg) scale(1.1)}
+.cmp-wrap{position:relative}
+.cmp td.cmp-me{overflow:hidden}
+.cmp td.cmp-me::after{content:"";position:absolute;left:0;right:0;top:-100%;height:100%;background:linear-gradient(180deg,transparent,rgba(255,133,147,.28),transparent);pointer-events:none}
+.compare.seen .cmp td.cmp-me::after{animation:sweep 1.1s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(var(--rd,0ms) + 450ms)}
+@keyframes sweep{to{top:100%}}
+.cmp thead th.cmp-me{position:relative}
+.cmp thead th.cmp-me::before{content:"";position:absolute;left:14%;right:14%;top:0;height:3px;border-radius:0 0 3px 3px;background:#ec3a50;box-shadow:0 0 18px #ec3a50;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.9,.2,1) .2s}
+.compare.seen .cmp thead th.cmp-me::before{transform:scaleX(1)}
+
+/* race */
+.race{margin:56px 0 0;padding:26px 28px 22px;border-radius:20px;background:#131316;border:1px solid #1f1f25}
+.race-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.race-h{margin:0;font:800 24px/1.1 'Bricolage Grotesque',sans-serif;color:#f3f1ef}
+.race-again{background:#1d1d23;color:#c9c6cc;border:1px solid #2a2a31;border-radius:999px;padding:8px 16px;font:600 13.5px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.race-again:hover{background:#d7263d;color:#fff;border-color:#d7263d}
+.race-again:focus-visible{outline:2px solid #ff8593;outline-offset:2px}
+.lane{display:grid;grid-template-columns:110px 1fr 230px;align-items:center;gap:18px;padding:12px 0}
+.lane-name{font:700 15px Inter,sans-serif;color:#f3f1ef}
+.lane-mh .lane-name{color:#ff8593}
+.lane-bar{height:14px;border-radius:99px;background:#1d1d23;overflow:hidden}
+.lane-bar span{display:block;height:100%;width:calc(var(--v,0) * 100%);border-radius:inherit;background:#55555f}
+.lane-mh .lane-bar span{background:linear-gradient(90deg,#d7263d,#ff8593);box-shadow:0 0 16px rgba(236,58,80,.5)}
+.lane-meta{display:flex;justify-content:space-between;gap:10px;color:#a9a6ad;font-size:14px;white-space:nowrap}
+.lane-n{font-variant-numeric:tabular-nums;color:#f3f1ef;font-weight:600}
+.lane.done .lane-say{color:#45b97c;font-weight:600}
+.lane.done .lane-bar span{background:#45b97c;box-shadow:0 0 18px rgba(69,185,124,.55);transition:background .4s}
+.race-note{margin:10px 0 0;color:#77747d;font-size:13px}
+@media (max-width:700px){.lane{grid-template-columns:1fr;gap:8px}.race{padding:20px 18px}}
+
 @media (prefers-reduced-motion:reduce){
+  .mrg{height:auto;margin:0 0 30px}.mrg-stick{position:static;height:auto;padding:30px 0}.mrg-a,.mt{display:none}.mh{position:relative;left:auto;top:auto;transform:none;opacity:1;margin:20px auto 0}.mrg-stage{height:auto}.mrg-b{opacity:1;transform:none;filter:none;position:static}.mrg-cap{height:auto}.mh-list li{opacity:1}.mh-list li b{transform:none;background:#45b97c}.mh-list svg{opacity:1}.cmp td.cmp-me::after{display:none}
   .reel{height:auto;padding:80px 0}.reel-stick{position:static;height:auto}
   .reel-h,.reel-sub{opacity:1;transform:none}.reel-win{transform:none;opacity:1}
   .words{height:auto;padding:80px 0}.words-stick{position:static;height:auto}.words-p span:not(.ln){opacity:1}
@@ -785,6 +846,30 @@ html{scroll-behavior:smooth}
 
   <!-- comparison -->
   <section id="compare" class="compare">
+    <!-- scroll scene: many tools fly together into one -->
+    <div class="mrg" aria-hidden="true">
+      <div class="mrg-stick">
+        <div class="mrg-cap"><p class="mrg-h mrg-a">One job per app.</p><p class="mrg-h mrg-b">Every job, one app.</p></div>
+        <div class="mrg-stage">
+          <div class="mt" style="--x:-.36;--y:-.30;--r:-7deg;--i:0"><div class="win-bar"><i></i><i></i><i></i><span>Prism Launcher</span></div><div class="mt-body"><span class="cmp-ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span>Updates mods, in its own instances</div></div>
+          <div class="mt" style="--x:.35;--y:-.33;--r:6deg;--i:1"><div class="win-bar"><i></i><i></i><i></i><span>Modrinth App</span></div><div class="mt-body"><span class="cmp-ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/></svg></span>Shares modpacks</div></div>
+          <div class="mt" style="--x:-.40;--y:.26;--r:5deg;--i:2"><div class="win-bar"><i></i><i></i><i></i><span>Mod Migrator</span></div><div class="mt-body"><span class="cmp-ic"><svg viewBox="0 0 24 24"><path d="M4 12h13M13 7l5 5-5 5"/><path class="a2" d="M4 5v14"/></svg></span>Moves mods to a new version</div></div>
+          <div class="mt" style="--x:.38;--y:.28;--r:-6deg;--i:3"><div class="win-bar"><i></i><i></i><i></i><span>Crash Assistant</span></div><div class="mt-body"><span class="cmp-ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span>Explains some crashes</div></div>
+          <div class="mt" style="--x:0;--y:.44;--r:3deg;--i:4"><div class="win-bar"><i></i><i></i><i></i><span>Your browser</span></div><div class="mt-body"><span class="cmp-ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path class="a2" d="M10 15l1.5 1.5L14.5 13"/></svg></span>Checking mod pages for new versions</div></div>
+          <div class="mh win"><div class="win-bar"><i></i><i></i><i></i><span>ModHub</span></div>
+            <ul class="mh-list">
+            <li style="--i:0"><b><svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5"/></svg></b>Every launcher, one library</li>
+            <li style="--i:1"><b><svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5"/></svg></b>New Minecraft version</li>
+            <li style="--i:2"><b><svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5"/></svg></b>Update all mods</li>
+            <li style="--i:3"><b><svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5"/></svg></b>New mods, the day they land</li>
+            <li style="--i:4"><b><svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5"/></svg></b>Crash fixes before you play</li>
+            <li style="--i:5"><b><svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5"/></svg></b>Share your modpack</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <h2 class="sec-h">How ModHub compares.</h2>
     <p class="cmp-sub">Plenty of great tools each handle one part of modding. ModHub puts the whole job in one place, for any launcher.</p>
     <p class="cmp-swipe">Swipe the table sideways to see the other tools.</p>
@@ -792,16 +877,32 @@ html{scroll-behavior:smooth}
       <table class="cmp">
         <thead><tr><th></th><th class="cmp-me">ModHub</th><th>Prism Launcher</th><th>Modrinth App</th><th>Mod Migrator</th><th>Crash Assistant</th></tr></thead>
         <tbody>
-          <tr><th>One library, installed into any launcher</th><td class="cmp-me"><i class="y"></i></td><td>Its own instances</td><td>Its own instances</td><td>Gives you files to copy</td><td><i class="n"></i></td></tr>
-          <tr><th>Moves your mods to a new Minecraft version</th><td class="cmp-me"><i class="y"></i></td><td>Partly</td><td>Partly</td><td><i class="y"></i></td><td><i class="n"></i></td></tr>
-          <tr><th>Updates every mod in one click</th><td class="cmp-me"><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
-          <tr><th>Adds mods the day they come out for your version</th><td class="cmp-me"><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
-          <tr><th>Fixes "Incompatible mods found!" before you play</th><td class="cmp-me"><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td>Some crashes, one click</td></tr>
-          <tr><th>Share your modpack</th><td class="cmp-me"><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+          <tr><th><span class="cmp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="8" y="14" width="8" height="7" rx="2"/></svg></span><span>One library, installed into any launcher</span></th><td class="cmp-me"><i class="y"></i></td><td>Its own instances</td><td>Its own instances</td><td>Gives you files to copy</td><td><i class="n"></i></td></tr>
+          <tr><th><span class="cmp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h13M13 7l5 5-5 5"/><path class="a2" d="M4 5v14"/></svg></span><span>Moves your mods to a new Minecraft version</span></th><td class="cmp-me"><i class="y"></i></td><td>Partly</td><td>Partly</td><td><i class="y"></i></td><td><i class="n"></i></td></tr>
+          <tr><th><span class="cmp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span><span>Updates every mod in one click</span></th><td class="cmp-me"><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+          <tr><th><span class="cmp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path class="a2" d="M10 15l1.5 1.5L14.5 13"/></svg></span><span>Adds mods the day they come out for your version</span></th><td class="cmp-me"><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+          <tr><th><span class="cmp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span><span>Fixes "Incompatible mods found!" before you play</span></th><td class="cmp-me"><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td>Some crashes, one click</td></tr>
+          <tr><th><span class="cmp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/></svg></span><span>Share your modpack</span></th><td class="cmp-me"><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
         </tbody>
       </table>
     </div>
     <p class="cmp-note">Based on each tool's own pages and changelogs, November 2026. A dash means it isn't part of that tool, as far as we could find. Something out of date? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfr7eC2w3CBt4tsUzoP8z1lz5s0Z467mfUoRPbQw2P4ZA25KQ/viewform" target="_blank" rel="noopener">Tell us</a>.</p>
+
+    <!-- visual example: the same job, two ways -->
+    <div class="race" aria-label="Illustration: updating 40 mods with ModHub compared with doing it by hand">
+      <div class="race-top"><p class="race-h">Updating 40 mods</p><button class="race-again" type="button">Play again</button></div>
+      <div class="lane lane-mh">
+        <div class="lane-name">ModHub</div>
+        <div class="lane-bar"><span></span></div>
+        <div class="lane-meta"><span class="lane-say">One click</span><span class="lane-n">0/40</span></div>
+      </div>
+      <div class="lane lane-hand">
+        <div class="lane-name">By hand</div>
+        <div class="lane-bar"><span></span></div>
+        <div class="lane-meta"><span class="lane-say">Open the mod's page</span><span class="lane-n">0/40</span></div>
+      </div>
+      <p class="race-note">An illustration, not a timed test.</p>
+    </div>
   </section>
 
   <!-- safety -->
@@ -1295,6 +1396,58 @@ html{scroll-behavior:smooth}
     if ("IntersectionObserver" in window && !reduce) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { cmp.classList.add("seen"); o.disconnect(); } }, { threshold: .25 }).observe(cmp);
     else cmp.classList.add("seen");
   }
+
+  // compare: separate tools fly together into one ModHub window as you scroll
+  (function () {
+    var mrg = document.querySelector(".mrg"); if (!mrg || reduce) return;
+    var stage = mrg.querySelector(".mrg-stage"), cards = [].slice.call(mrg.querySelectorAll(".mt")),
+        mh = mrg.querySelector(".mh"), li = [].slice.call(mrg.querySelectorAll(".mh-list li"));
+    var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    function draw() {
+      var r = mrg.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      var p = clamp(-r.top / Math.max(r.height - vh, 1)), W = stage.offsetWidth, H = stage.offsetHeight;
+      var fly = ease(clamp((p - .12) / .42)), fade = clamp((p - .42) / .14);
+      cards.forEach(function (c, i) {
+        var x = parseFloat(c.style.getPropertyValue("--x")) * W, y = parseFloat(c.style.getPropertyValue("--y")) * H,
+            rot = parseFloat(c.style.getPropertyValue("--r")), bob = Math.sin(p * 9 + i * 1.7) * 6 * (1 - fly),
+            enter = clamp((vh - r.top) / (vh * .75) - i * .07);
+        c.style.transform = "translate3d(" + (x * (1 - fly)).toFixed(1) + "px," + (y * (1 - fly) + bob + (1 - enter) * 40).toFixed(1) + "px,0) rotate(" + (rot * (1 - fly)).toFixed(2) + "deg) scale(" + (1 - fly * .55).toFixed(3) + ")";
+        c.style.opacity = (Math.min(enter, 1 - fade)).toFixed(3);
+      });
+      var m = ease(clamp((p - .46) / .18));
+      mh.style.setProperty("--m", m.toFixed(3));
+      li.forEach(function (l, i) { l.classList.toggle("on", p > .6 + i * .05); });
+      mrg.style.setProperty("--ca", (1 - clamp((p - .28) / .14)).toFixed(3));
+      mrg.style.setProperty("--cb", clamp((p - .46) / .14).toFixed(3));
+    }
+    var tk = false;
+    addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(function () { tk = false; draw(); }); } }, { passive: true });
+    addEventListener("resize", draw); draw();
+  })();
+
+  // compare: the same job done two ways
+  (function () {
+    var race = document.querySelector(".race"); if (!race) return;
+    var mhL = race.querySelector(".lane-mh"), hdL = race.querySelector(".lane-hand"), raf = 0, t0 = 0;
+    var says = ["Open the mod's page", "Find the right version", "Download the file", "Swap it into the folder"];
+    function set(l, v, n, say) { l.querySelector(".lane-bar span").style.setProperty("--v", v); l.querySelector(".lane-n").textContent = n + "/40"; if (say) l.querySelector(".lane-say").textContent = say; }
+    function tick(now) {
+      var t = (now - t0) / 1000;
+      var a = clamp((t - .4) / 2.4), an = Math.round(a * 40);
+      set(mhL, a, an, a <= 0 ? "One click" : a < 1 ? "Updating…" : "All up to date");
+      mhL.classList.toggle("done", a >= 1);
+      var per = 2.6, b = Math.min(t / (per * 40), 1), bn = Math.floor(t / per);
+      set(hdL, b, bn, says[Math.floor(t / (per / 4)) % 4] + (bn ? "" : ""));
+      if (t < 9) raf = requestAnimationFrame(tick);
+      else hdL.querySelector(".lane-say").textContent = (40 - bn) + " still to go";
+    }
+    function play() { cancelAnimationFrame(raf); mhL.classList.remove("done"); t0 = performance.now(); raf = requestAnimationFrame(tick); }
+    race.querySelector(".race-again").addEventListener("click", play);
+    if (reduce) { set(mhL, 1, 40, "All up to date"); mhL.classList.add("done"); set(hdL, .08, 3, "37 still to go"); return; }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { play(); o.disconnect(); } }, { threshold: .6 }).observe(race);
+    else play();
+  })();
 
   frame();
 })();
