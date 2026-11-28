@@ -133,12 +133,86 @@ html{scroll-behavior:smooth}
 .safe-chip svg{flex:none}
 @media (max-width:900px){.safe-grid{grid-template-columns:minmax(0,1fr);gap:36px}.safety{padding:90px 20px 50px}.sum{flex-wrap:wrap}.sum b{width:auto}}
 
+
+/* ---------- blocks: textured cubes that float and spin with scroll ---------- */
+.cubes{position:absolute;inset:0;pointer-events:none;z-index:0}
+.cube{position:absolute;width:var(--s);height:var(--s);perspective:600px}
+.cube-in{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.cube-in b{position:absolute;inset:0;background-size:100% 100%;image-rendering:pixelated;backface-visibility:hidden}
+.cube-in b:nth-child(1){transform:translateZ(calc(var(--s) / 2))}
+.cube-in b:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}
+.cube-in b:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s) / 2));filter:brightness(.78)}
+.cube-in b:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s) / 2));filter:brightness(.78)}
+.cube-in b:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s) / 2));filter:brightness(1.12)}
+.cube-in b:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s) / 2));filter:brightness(.55)}
+.cube::after{content:"";position:absolute;left:10%;right:10%;bottom:-38%;height:16%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);filter:blur(4px)}
+.reel-stick,.words-stick,.tour,.safety{isolation:isolate}
+.reel-stick > :not(.cubes),.words-stick > :not(.cubes),.tour-grid,.safe-grid{position:relative;z-index:1}
+
+/* ---------- block-by-block reveal ---------- */
+[data-blocks]{position:relative}
+.blocks{position:absolute;inset:0;display:grid;z-index:5;pointer-events:none;border-radius:inherit;overflow:hidden}
+.blocks i{background:#0e0e11;box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)}
+.blocks.go i{animation:blk .8s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
+@keyframes blk{0%{background:#0e0e11;transform:none}35%{background:rgba(var(--bc,236,58,80),.9);transform:scale(1.02)}100%{background:rgba(var(--bc,236,58,80),0);transform:scale(.15) rotate(25deg);opacity:0}}
+
+/* ---------- the reel: icons get pulled into the window ---------- */
+.reel-box{position:relative;width:min(1080px,94vw)}
+.reel-win{width:100%}
+.pull{position:absolute;inset:0;pointer-events:none;z-index:3}
+.pull img{position:absolute;left:50%;top:50%;width:clamp(44px,5.4vw,76px);height:auto;margin:calc(clamp(44px,5.4vw,76px) / -2) 0 0 calc(clamp(44px,5.4vw,76px) / -2);
+  border-radius:14px;image-rendering:pixelated;box-shadow:0 18px 40px -14px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);
+  transform:translate(calc(var(--x) * (1 - var(--g,0))), calc(var(--y) * (1 - var(--g,0)))) rotate(calc(var(--r) * (1 - var(--g,0)))) scale(calc(1.15 - var(--g,0) * .95));
+  opacity:calc(min(1, var(--a,0) * 1.6) * (1.15 - var(--g,0)))}
+
+/* ---------- kinetic mod names ---------- */
+.kin{overflow:hidden;padding:56px 0 30px;display:flex;flex-direction:column;gap:6px}
+.kin-row{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);width:max-content;white-space:nowrap;
+  transform:translateX(calc(-18vw + var(--dir) * (var(--p,0) - .5) * 60vw)) skewX(calc(var(--v,0) * 1deg));will-change:transform}
+.kin-row:nth-child(2){margin-left:-30vw}
+.kin-row span{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(48px,9vw,132px);letter-spacing:-.04em;line-height:1.02;color:#f3f1ef}
+.kin-row span.o{color:transparent;-webkit-text-stroke:2px rgba(243,241,239,.32)}
+.kin-row img{width:clamp(40px,6vw,86px);height:auto;border-radius:12px;image-rendering:pixelated;transform:rotate(calc(var(--p,0) * 360deg * var(--dir)))}
+
+/* ---------- tour glow + tags ---------- */
+.tour-glow{position:absolute;inset:-12% -8%;background:radial-gradient(closest-side,rgba(var(--glow),.42),rgba(var(--glow),0));filter:blur(30px);z-index:-1;transition:background .8s}
+.tour-media .win{box-shadow:0 50px 120px -40px rgba(var(--glow),.75),0 0 0 1px rgba(var(--glow),.28),0 30px 60px -30px rgba(0,0,0,.9);transition:box-shadow .8s}
+.tour-bars i::after{background:rgb(var(--glow));transition:transform .5s,background .8s}
+.tag{display:inline-block;align-self:flex-start;font-weight:700;font-size:14px;padding:5px 12px;border-radius:8px;margin-bottom:16px;background:rgba(var(--c),.14);color:rgb(var(--c));
+  box-shadow:inset 0 0 0 1px rgba(var(--c),.35)}
+.step h3,.step p,.step .tag{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.step:not(.on) h3{transform:translateX(-14px)}
+@media (max-width:900px){.tour-glow{inset:-4% -4%}.tour > .cubes{display:none}.tour-media::after{height:26px!important}}
+
+/* ---------- words: the newest lit words glow ---------- */
+.words-p span.hot{color:#ff6b7d;text-shadow:0 0 30px rgba(236,58,80,.55)}
+.words-p span{transition:opacity .15s linear,color .5s,text-shadow .5s}
+
+/* ---------- screenshots ---------- */
+.shot{display:block;flex:none;border-radius:14px}
+.shot img{display:block}
+.strip-row{transform:translateX(calc(-12vw + var(--dir) * (var(--p,0) - .5) * 34vw)) rotate(calc(var(--dir) * -1.2deg))}
+
+/* ---------- shield burst ---------- */
+.shield-wrap{position:relative;width:88px;margin-bottom:26px}
+.shield-wrap .shield{margin:0}
+.shield-wrap > i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;background:#45b97c;border-radius:2px;opacity:0}
+.shield-wrap.burst > i{animation:burst .9s cubic-bezier(.15,.7,.3,1) both}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--br)) scale(.3)}}
+.shield-wrap.burst .shield{animation:thump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thump{40%{transform:scale(1.14)}}
+
+/* ---------- scroll progress, in blocks ---------- */
+.prog{position:fixed;left:0;right:0;top:0;height:4px;z-index:100;pointer-events:none;clip-path:inset(0 calc((1 - var(--sp,0)) * 100%) 0 0);
+  background:linear-gradient(90deg,#d7263d,#ff6b7d 60%,#ffd1d7);-webkit-mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 17px);mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 17px)}
 @media (prefers-reduced-motion:reduce){
   .reel{height:auto;padding:80px 0}.reel-stick{position:static;height:auto}
   .reel-h,.reel-sub{opacity:1;transform:none}.reel-win{transform:none;opacity:1}
   .words{height:auto;padding:80px 0}.words-stick{position:static;height:auto}.words-p span{opacity:1}
   .strip-row{transform:none}.shield-line,.shield-tick{stroke-dashoffset:0}
   .tour-screens video{transition:none}
+  .cubes,.blocks,.pull,.prog{display:none}
+  .kin-row{transform:none}
   .scanpill.done i{transform:none}
 }
 </style>
@@ -267,23 +341,51 @@ html{scroll-behavior:smooth}
   </div>
 
 
-  <!-- see it work: the window rises and settles as you scroll -->
+  <!-- see it work: mods get pulled into the window as it settles -->
   <section id="see" class="reel" data-scroll>
     <div class="reel-stick">
+      <div class="cubes" aria-hidden="true">
+        <div class="cube" data-tex="grass" data-speed=".35" data-spin="1.2" style="--s:clamp(54px,7vw,96px);left:6%;top:16%"></div>
+        <div class="cube" data-tex="red" data-speed=".55" data-spin="-1" style="--s:clamp(34px,4vw,58px);right:7%;top:24%"></div>
+        <div class="cube" data-tex="gold" data-speed=".25" data-spin=".8" style="--s:clamp(28px,3vw,44px);right:16%;bottom:10%"></div>
+      </div>
       <h2 class="reel-h">See it work.</h2>
       <p class="reel-sub">Search, add, install. This is ModHub setting up a modpack from start to finish.</p>
-      <div class="reel-win win">
-        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>ModHub</span></div>
-        <video class="autoplay" src="media/install.mp4?v=2" poster="media/install.jpg?v=2" muted playsinline loop preload="metadata" aria-label="ModHub finding three mods and installing them into Prism Launcher"></video>
+      <div class="reel-box">
+        <div class="pull" aria-hidden="true">
+          <img src="media/icons/sodium.png" alt="" style="--x:-46vw;--y:-30vh;--r:-40deg">
+          <img src="media/icons/iris.png" alt="" style="--x:44vw;--y:-34vh;--r:35deg">
+          <img src="media/icons/lithium.png" alt="" style="--x:-50vw;--y:8vh;--r:25deg">
+          <img src="media/icons/modmenu.png" alt="" style="--x:48vw;--y:12vh;--r:-30deg">
+          <img src="media/icons/create.png" alt="" style="--x:-30vw;--y:40vh;--r:50deg">
+          <img src="media/icons/ferrite-core.png" alt="" style="--x:32vw;--y:42vh;--r:-55deg">
+          <img src="media/icons/entityculling.png" alt="" style="--x:-12vw;--y:-46vh;--r:20deg">
+          <img src="media/icons/fabric-api.png" alt="" style="--x:14vw;--y:-48vh;--r:-25deg">
+        </div>
+        <div class="reel-win win">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>ModHub</span></div>
+          <video class="autoplay" src="media/install.mp4?v=2" poster="media/install.jpg?v=2" muted playsinline loop preload="metadata" aria-label="ModHub finding three mods and installing them into Prism Launcher"></video>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- tour: the picture follows the text -->
-  <section id="tour" class="tour">
+  <!-- mod names that slide past and lean with your scroll speed -->
+  <section class="kin" data-scroll aria-label="Works with mods like these">
+    <div class="kin-row" style="--dir:-1"><span>Sodium</span><img src="media/icons/sodium.png" alt=""><span class="o">Iris Shaders</span><img src="media/icons/iris.png" alt=""><span>Lithium</span><img src="media/icons/lithium.png" alt=""><span class="o">Create</span><img src="media/icons/create.png" alt=""><span>Mod Menu</span><img src="media/icons/modmenu.png" alt=""><span class="o">FerriteCore</span><img src="media/icons/ferrite-core.png" alt=""><span>Sodium</span><img src="media/icons/sodium.png" alt=""><span class="o">Iris Shaders</span></div>
+    <div class="kin-row" style="--dir:1"><span class="o">Entity Culling</span><img src="media/icons/entityculling.png" alt=""><span>Fabric API</span><img src="media/icons/fabric-api.png" alt=""><span class="o">ImmediatelyFast</span><img src="media/icons/immediatelyfast.png" alt=""><span>Dynamic FPS</span><img src="media/icons/dynamic-fps.png" alt=""><span class="o">Entity Culling</span><img src="media/icons/entityculling.png" alt=""><span>Fabric API</span><img src="media/icons/fabric-api.png" alt=""><span class="o">ImmediatelyFast</span></div>
+  </section>
+
+  <!-- tour: the picture and its glow follow the text -->
+  <section id="tour" class="tour" style="--glow:236,58,80">
+    <div class="cubes" aria-hidden="true">
+      <div class="cube" data-tex="stone" data-speed=".45" data-spin="1" style="--s:clamp(40px,5vw,70px);left:-1%;top:30%"></div>
+      <div class="cube" data-tex="glass" data-speed=".3" data-spin="-.9" style="--s:clamp(30px,3.5vw,52px);right:2%;top:72%"></div>
+    </div>
     <div class="tour-grid">
       <div class="tour-media">
-        <div class="win">
+        <div class="tour-glow" aria-hidden="true"></div>
+        <div class="win" data-blocks>
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>ModHub</span></div>
           <div class="tour-screens">
             <video data-i="0" src="media/install.mp4?v=2" poster="media/install.jpg?v=2" muted playsinline loop preload="metadata" aria-label="Adding mods and installing them"></video>
@@ -295,19 +397,23 @@ html{scroll-behavior:smooth}
         <div class="tour-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="tour-steps">
-        <article class="step" data-i="0">
+        <article class="step" data-i="0" data-glow="236,58,80">
+          <span class="tag">Install</span>
           <h3>Add your mods, then install them anywhere.</h3>
           <p>Search Modrinth from inside ModHub, or bring in the mods folder you already play with. Pick a Minecraft version and a launcher, and ModHub downloads the right file for each mod, plus everything they need.</p>
         </article>
-        <article class="step" data-i="1">
+        <article class="step" data-i="1" data-glow="69,185,124">
+          <span class="tag">Fix</span>
           <h3>Problems get fixed before you press Play.</h3>
           <p>Added a mod by hand, or ended up with two copies? ModHub notices the change, sorts it out, and shows you exactly what it did. If the game still stops with a mod error, it fixes that too.</p>
         </article>
-        <article class="step" data-i="2">
+        <article class="step" data-i="2" data-glow="80,140,255">
+          <span class="tag">Discover</span>
           <h3>Find mods that go with yours.</h3>
           <p>Discover shows what's popular for your Minecraft version, with picks that suit the mods you already have. Every mod has its own page with pictures, so you know what you're adding.</p>
         </article>
-        <article class="step" data-i="3">
+        <article class="step" data-i="3" data-glow="150,90,250">
+          <span class="tag">Themes</span>
           <h3>Make it look like yours.</h3>
           <p>Pick a theme in one click: dark or light, eight colours, or any colour you like.</p>
         </article>
@@ -318,6 +424,10 @@ html{scroll-behavior:smooth}
   <!-- one sentence, lit word by word -->
   <section class="words" data-scroll>
     <div class="words-stick">
+      <div class="cubes" aria-hidden="true">
+        <div class="cube" data-tex="red" data-speed=".5" data-spin="1.3" style="--s:clamp(36px,4.5vw,64px);right:8%;top:14%"></div>
+        <div class="cube" data-tex="grass" data-speed=".3" data-spin="-.8" style="--s:clamp(30px,3.5vw,50px);left:6%;bottom:14%"></div>
+      </div>
       <p class="words-p">ModHub checks every mod before you play. If two of them clash, it fixes them. If one isn't out for your version yet, it tells you, and adds it the day it is. All you do is play.</p>
     </div>
   </section>
@@ -325,16 +435,16 @@ html{scroll-behavior:smooth}
   <!-- screenshots that drift sideways as you scroll -->
   <section class="strip" data-scroll aria-label="Screenshots of ModHub">
     <div class="strip-row" style="--dir:-1">
-      <img src="media/library.webp" alt="The Library, with mods added from Modrinth" loading="lazy" width="1600" height="1000">
-      <img src="media/installed.webp" alt="Four mods installed into Prism Launcher" loading="lazy" width="1600" height="1000">
-      <img src="media/modpage.webp" alt="A mod's own page with pictures" loading="lazy" width="1600" height="1000">
-      <img src="media/library.webp" alt="" loading="lazy" width="1600" height="1000">
+      <span class="shot" data-blocks><img src="media/library.webp" alt="The Library, with mods added from Modrinth" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/installed.webp" alt="Four mods installed into Prism Launcher" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/modpage.webp" alt="A mod's own page with pictures" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/library.webp" alt="" loading="lazy" width="1600" height="1000"></span>
     </div>
     <div class="strip-row" style="--dir:1">
-      <img src="media/fixed.webp" alt="ModHub listing the three fixes it made" loading="lazy" width="1600" height="1000">
-      <img src="media/discover.webp" alt="Discover, with picks that go with your mods" loading="lazy" width="1600" height="1000">
-      <img src="media/theme-violet.webp" alt="ModHub in the light Violet theme" loading="lazy" width="1600" height="1000">
-      <img src="media/fixed.webp" alt="" loading="lazy" width="1600" height="1000">
+      <span class="shot" data-blocks><img src="media/fixed.webp" alt="ModHub listing the three fixes it made" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/discover.webp" alt="Discover, with picks that go with your mods" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/theme-violet.webp" alt="ModHub in the light Violet theme" loading="lazy" width="1600" height="1000"></span>
+      <span class="shot" data-blocks><img src="media/fixed.webp" alt="" loading="lazy" width="1600" height="1000"></span>
     </div>
   </section>
 
@@ -522,18 +632,23 @@ html{scroll-behavior:smooth}
 
   <!-- safety -->
   <section id="safety" class="safety" data-scroll>
+    <div class="cubes" aria-hidden="true">
+      <div class="cube" data-tex="gold" data-speed=".4" data-spin="1" style="--s:clamp(34px,4vw,58px);right:4%;top:6%"></div>
+      <div class="cube" data-tex="stone" data-speed=".25" data-spin="-.7" style="--s:clamp(26px,3vw,44px);left:2%;bottom:8%"></div>
+    </div>
     <div class="safe-grid">
       <div class="safe-left">
+        <div class="shield-wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         <svg class="shield" viewBox="0 0 120 140" aria-hidden="true">
           <path class="shield-bg" d="M60 6 L108 24 V66 C108 100 86 124 60 134 C34 124 12 100 12 66 V24 Z"/>
           <path class="shield-line" pathLength="1" d="M60 6 L108 24 V66 C108 100 86 124 60 134 C34 124 12 100 12 66 V24 Z"/>
           <path class="shield-tick" pathLength="1" d="M38 70 L54 86 L84 52"/>
-        </svg>
+        </svg></div>
         <h2 class="sec-h safe-h">Safe to download. Checked every time.</h2>
         <p class="safe-sub">Before a new version goes on this page, every download is scanned for viruses by two separate scanners. The results and the full scan log are public, and so is every line of ModHub's code.</p>
       </div>
       <div class="safe-right">
-        <div class="scanbox">
+        <div class="scanbox" data-blocks>
           <div class="scanrow" data-scan="0">
             <div><b>Microsoft Defender</b><small id="scanDefMeta">Scanned ModHub.exe with definitions 1.463.506.0</small></div>
             <span class="scanpill" data-result="clean"><i></i><span>No threats found</span></span>
@@ -723,6 +838,42 @@ html{scroll-behavior:smooth}
     p.innerHTML = w.map(function (x, i) { return '<span style="--i:' + i + '">' + x + '</span>'; }).join(" ");
   });
 
+
+  var TEX = { grass: ["grass_side", "grass_top", "dirt"], red: ["red", "red_top", "red"], gold: ["gold", "gold", "gold"], stone: ["stone", "stone", "stone"], glass: ["glass", "glass", "glass"] };
+  var cubes = [].slice.call(document.querySelectorAll(".cube")).map(function (c) {
+    var t = TEX[c.dataset.tex] || TEX.stone, u = function (n) { return 'style="background-image:url(media/tex/' + n + '.png)"'; };
+    c.innerHTML = '<div class="cube-in"><b ' + u(t[0]) + '></b><b ' + u(t[0]) + '></b><b ' + u(t[0]) + '></b><b ' + u(t[0]) + '></b><b ' + u(t[1]) + '></b><b ' + u(t[2]) + '></b></div>';
+    return { el: c.firstChild, sec: c.parentElement.parentElement, sp: +c.dataset.speed || .3, spin: +c.dataset.spin || 1, ph: Math.random() * 360 };
+  });
+  var prog = document.createElement("div"); prog.className = "prog"; prog.setAttribute("aria-hidden", "true"); document.body.appendChild(prog);
+  var kin = document.querySelector(".kin"), vel = 0, lastY = scrollY;
+  var wordSpans = [].slice.call(document.querySelectorAll(".words-p span"));
+  var shieldWrap = document.querySelector(".shield-wrap"), burst = false;
+  if (shieldWrap) [].forEach.call(shieldWrap.querySelectorAll("i"), function (b, i) {
+    var a = i / 10 * Math.PI * 2 + Math.random() * .4, r = 70 + Math.random() * 60;
+    b.style.setProperty("--bx", Math.cos(a) * r + "px"); b.style.setProperty("--by", Math.sin(a) * r + "px"); b.style.setProperty("--br", (Math.random() * 360 - 180) + "deg");
+    if (i % 3 === 1) b.style.background = "#7fdcaa"; if (i % 3 === 2) b.style.width = b.style.height = "7px";
+  });
+  // block-by-block reveal
+  var BC = ["236,58,80", "69,185,124", "80,140,255", "150,90,250", "240,190,60"];
+  if (!reduce && "IntersectionObserver" in window) {
+    var bio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; bio.unobserve(e.target);
+        var g = e.target.querySelector(":scope > .blocks"); if (!g) return;
+        g.classList.add("go"); setTimeout(function () { g.remove(); }, 2200);
+      });
+    }, { threshold: .2 });
+    [].forEach.call(document.querySelectorAll("[data-blocks]"), function (el, k) {
+      var w = el.offsetWidth || 400, h = el.offsetHeight || 250, size = innerWidth < 700 ? 34 : 52;
+      var cols = Math.max(4, Math.round(w / size)), rows = Math.max(3, Math.round(h / size)), html = "";
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++)
+        html += '<i style="--d:' + Math.round((c / cols * .7 + r / rows * .3) * 820 + Math.random() * 260) + 'ms"></i>';
+      var g = document.createElement("div"); g.className = "blocks"; g.setAttribute("aria-hidden", "true");
+      g.style.gridTemplateColumns = "repeat(" + cols + ",1fr)"; g.style.gridTemplateRows = "repeat(" + rows + ",1fr)";
+      g.style.setProperty("--bc", BC[k % BC.length]); g.innerHTML = html; el.appendChild(g); bio.observe(el);
+    });
+  }
   var reel = document.querySelector(".reel"), words = document.querySelector(".words"),
       strip = document.querySelector(".strip"), safety = document.querySelector(".safety");
   function frame() {
@@ -746,6 +897,29 @@ html{scroll-behavior:smooth}
       safety.style.setProperty("--t", k.toFixed(3));
       safety.style.setProperty("--k", clamp((k - .65) / .35).toFixed(3));
     }
+    // floating blocks
+    cubes.forEach(function (c) {
+      var r = c.sec.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      var d = r.top + r.height / 2 - vh / 2;
+      c.el.style.transform = "translate3d(0," + (-d * c.sp * .45).toFixed(1) + "px,0) rotateX(" + (-24 + d * c.spin * .05).toFixed(1) + "deg) rotateY(" + (c.ph + d * c.spin * .28).toFixed(1) + "deg)";
+    });
+    if (reel) reel.style.setProperty("--g", clamp((parseFloat(reel.style.getPropertyValue("--t")) - .05) / .8).toFixed(3));
+    // scroll progress
+    var docH = document.documentElement.scrollHeight - vh; prog.style.setProperty("--sp", clamp(scrollY / docH).toFixed(4));
+    // mod names: position from scroll, lean from scroll speed
+    vel = vel * .82 + (scrollY - lastY) * .18; lastY = scrollY;
+    if (kin) {
+      var kr = kin.getBoundingClientRect();
+      kin.style.setProperty("--p", clamp((vh - kr.top) / (vh + kr.height)).toFixed(4));
+      kin.style.setProperty("--v", Math.max(-14, Math.min(14, -vel * .35)).toFixed(2));
+    }
+    if (Math.abs(vel) > .2) onScroll();
+    // newest lit words glow
+    if (words && wordSpans.length) {
+      var lit = parseFloat(words.style.getPropertyValue("--p")) * wordSpans.length * 1.25;
+      wordSpans.forEach(function (w, i) { w.classList.toggle("hot", i < lit && i >= lit - 4 && lit < wordSpans.length + 3); });
+    }
+    if (safety && !burst && parseFloat(safety.style.getPropertyValue("--k")) > .97 && shieldWrap) { burst = true; shieldWrap.classList.add("burst"); }
     tour();
   }
   var ticking = false;
@@ -756,9 +930,11 @@ html{scroll-behavior:smooth}
   // the tour: whichever step is nearest the middle of the screen picks the video
   var steps = [].slice.call(document.querySelectorAll(".step")), vids = [].slice.call(document.querySelectorAll(".tour-screens video")),
       bars = [].slice.call(document.querySelectorAll(".tour-bars i")), tourEl = document.querySelector(".tour"), active = -1, tourSeen = false;
+  steps.forEach(function (s) { var t = s.querySelector(".tag"); if (t) t.style.setProperty("--c", s.dataset.glow); });
   function show(i) {
     if (i === active) return; active = i;
     steps.forEach(function (s, j) { s.classList.toggle("on", j === i); });
+    if (steps[i] && tourEl) tourEl.style.setProperty("--glow", steps[i].dataset.glow);
     bars.forEach(function (b, j) { b.classList.toggle("on", j <= i); });
     vids.forEach(function (v, j) {
       if (j === i) { v.classList.add("on"); if (v.preload === "none") v.preload = "auto"; try { v.currentTime = 0; } catch (e) {} if (tourSeen) v.play().catch(function () {}); }
@@ -767,7 +943,7 @@ html{scroll-behavior:smooth}
   }
   function tour() {
     if (!steps.length) return;
-    var line = innerWidth <= 900 ? innerHeight * .68 : innerHeight * .5, best = 0, bd = 1e9;
+    var line = innerWidth <= 900 ? innerHeight * .74 : innerHeight * .5, best = 0, bd = 1e9;
     steps.forEach(function (s, j) { var r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - line); if (d < bd) { bd = d; best = j; } });
     show(best);
   }
