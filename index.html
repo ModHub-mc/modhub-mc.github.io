@@ -301,7 +301,7 @@ html{scroll-behavior:smooth}
         </a>
       </div>
       <p class="in" id="dlNote" style="animation-delay: .55s; font-size: 14px; color: #8e8b93; margin: 16px 0 0">Free. Version <span class="ver">3.8.1</span>, for Windows 10 and 11. On a Mac? <a href="https://github.com/stefantay25-ux/modhub/releases/latest/download/ModHub-mac.zip">Download for Mac</a></p>
-      <p class="in stats hidden" id="siteStats" style="animation-delay: .65s" aria-live="polite"><span class="st-dl hidden"><b id="dlCount"></b> downloads</span><span class="st-live hidden"><i aria-hidden="true"></i><b id="liveCount"></b> <span id="liveWord">using ModHub right now</span></span></p>
+      <p class="in stats hidden" id="siteStats" style="animation-delay: .65s" aria-live="polite"><span class="st-dl hidden"><b id="dlCount"></b> downloads</span></p>
     </div>
 
     <!-- the move -->
@@ -1097,14 +1097,6 @@ html{scroll-behavior:smooth}
     document.getElementById("dlCount").textContent = fmt(total);
     document.querySelector(".st-dl").classList.remove("hidden"); showStats();
   }).catch(function () {});
-  var bucket = Math.floor(Date.now() / 300000), base = "https://abacus.jasoncameron.dev/get/modhub-mc/live-";
-  var get = function (b) { return fetch(base + b).then(function (r) { return r.ok ? r.json() : {value: 0}; }).then(function (j) { return j.value || 0; }).catch(function () { return 0; }); };
-  Promise.all([get(bucket), get(bucket - 1)]).then(function (v) {
-    var n = Math.max(v[0], v[1]); if (n < 1) return;
-    document.getElementById("liveCount").textContent = fmt(n);
-    document.getElementById("liveWord").textContent = n === 1 ? "person using ModHub right now" : "people using ModHub right now";
-    document.querySelector(".st-live").classList.remove("hidden"); showStats();
-  });
   frame();
 })();
 </script>
