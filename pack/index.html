@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A shared modpack · ModHub</title>
+<meta name="description" content="Someone shared a Minecraft modpack with you. Open it in ModHub with one click.">
+<meta property="og:title" content="A Minecraft modpack, shared with ModHub">
+<meta property="og:description" content="Click to see the mods and open the pack in ModHub.">
+<meta property="og:image" content="https://modhub-mc.github.io/icon.png">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0b0d;--card:#131316;--line:#1f1f25;--chip:#1d1d23;--text:#f3f1ef;--muted:#a9a6ad;--faint:#77747d;--red:#d7263d;--red2:#ec3a50;--pink:#ff8593;--green:#45b97c}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(1100px 600px at 50% -200px,rgba(215,38,61,.22),transparent 70%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--pink)}
+  .top{display:flex;align-items:center;gap:10px;max-width:880px;margin:0 auto;padding:22px 24px;text-decoration:none;color:var(--text);font:800 19px 'Bricolage Grotesque',sans-serif}
+  .top img{width:30px;height:30px;border-radius:8px}
+  main{max-width:880px;margin:0 auto;padding:20px 24px 80px}
+  .hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;padding:34px 0 30px;border-bottom:1px solid var(--line)}
+  .kicker{margin:0 0 10px;color:var(--muted);font-weight:500}
+  h1{margin:0;font:800 clamp(38px,6.4vw,64px)/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-1.8px;overflow-wrap:anywhere}
+  .meta{margin:14px 0 0;color:var(--muted)}
+  .live{display:inline-flex;align-items:center;gap:7px;margin-left:10px;padding:3px 10px;border-radius:99px;background:rgba(69,185,124,.14);color:var(--green);font-size:13.5px;font-weight:600;vertical-align:middle}
+  .live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(69,185,124,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{80%,100%{box-shadow:0 0 0 7px rgba(69,185,124,0)}}
+  .acts{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:250px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:12px;border:0;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s}
+  .btn:active{transform:scale(.98)}
+  .btn:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+  .go{background:var(--red);color:#fff;box-shadow:0 16px 38px -12px rgba(236,58,80,.85),inset 0 -3px 0 rgba(0,0,0,.25)}
+  .go:hover{background:var(--red2)}
+  .ghost{background:var(--chip);color:var(--text);height:44px;font-size:14.5px;border:1px solid #2a2a31}
+  .ghost:hover{background:#25252c}
+  .help{display:none;margin:22px 0 0;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:15px}
+  .help.on{display:block}
+  .help b{color:var(--text)}
+  .help ol{margin:8px 0 0;padding-left:20px}.help li{margin:4px 0}
+  .get{margin:26px 0 0;color:var(--muted);font-size:15px}
+  h2{margin:42px 0 16px;font:800 24px 'Bricolage Grotesque',sans-serif;letter-spacing:-.4px}
+  .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:0;margin:0;list-style:none}
+  .mod{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;opacity:0;transform:translateY(8px);animation:in .5s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i) * 25ms)}
+  .mod:hover{border-color:#34343c}
+  .mod img,.mod .ph{width:42px;height:42px;border-radius:10px;flex:none;background:var(--chip);object-fit:cover}
+  .mod b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mod small{display:block;color:var(--faint);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mod>div{min-width:0}
+  @keyframes in{to{opacity:1;transform:none}}
+  .state{padding:60px 0;text-align:center;color:var(--muted)}
+  .state h1{font-size:40px;margin-bottom:12px}
+  .spin{display:inline-block;width:18px;height:18px;border:2px solid #3a3a42;border-top-color:var(--pink);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (max-width:680px){.hero{grid-template-columns:1fr}.acts{min-width:0}}
+  @media (prefers-reduced-motion:reduce){.mod{animation:none;opacity:1;transform:none}.live i,.spin{animation:none}}
+</style>
+</head>
+<body>
+<a class="top" href="../"><img src="../icon.png" alt="">ModHub</a>
+<main id="app"><div class="state"><span class="spin"></span>Opening the pack...</div></main>
+<script>
+(function () {
+  "use strict";
+  var REPO = "stefantay25-ux/modhub";
+  var DL = "https://github.com/" + REPO + "/releases/latest/download/";
+  var KINDS = { m: "Mod", r: "Resource pack", s: "Shader" };
+  var app = document.getElementById("app");
+  var code = decodeURIComponent((location.hash || "").slice(1)).trim();
+  var m = code.match(/MH1L-[A-Za-z0-9]{10}|MH1-[A-Za-z0-9_-]{8,}/);
+  code = m ? m[0] : "";
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fail(title, text) {
+    app.innerHTML = '<div class="state"><h1>' + esc(title) + '</h1><p>' + text + '</p><p style="margin-top:24px"><a class="btn ghost" href="../">Go to the ModHub website</a></p></div>';
+  }
+  if (!code) return fail("This link is missing its pack", "Ask your friend to copy the link again from ModHub's Share window.");
+
+  async function decode(c) {
+    var b64 = c.slice(4).replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+    return JSON.parse(await new Response(stream).text());
+  }
+  async function liveGet(id) {
+    var ep = await fetch("https://raw.githubusercontent.com/" + REPO + "/main/endpoints.json", { cache: "no-store" });
+    if (!ep.ok) throw new Error("off");
+    var url = (await ep.json()).packs;
+    var r = await fetch(url.replace(/\/$/, "") + "/p/" + id);
+    if (r.status === 404) throw new Error("gone");
+    return (await r.json()).pack;
+  }
+  function os() {
+    var ua = navigator.userAgent;
+    if (/Windows/.test(ua)) return { name: "Windows", file: "ModHub.exe" };
+    if (/Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua)) return { name: "Mac", file: "ModHub-mac.zip" };
+    if (/Linux/.test(ua) && !/Android/.test(ua)) return { name: "Linux", file: "ModHub-linux.tar.gz" };
+    return null;
+  }
+
+  function render(pack, live) {
+    var items = (pack.m || []).filter(function (x) { return typeof x === "string" && /^[mrs][A-Za-z0-9]{2,32}$/.test(x); });
+    var name = String(pack.n || "Shared modpack").slice(0, 40);
+    document.title = name + " · ModHub";
+    var counts = {};
+    items.forEach(function (x) { counts[x[0]] = (counts[x[0]] || 0) + 1; });
+    var parts = [];
+    if (counts.m) parts.push(counts.m + (counts.m === 1 ? " mod" : " mods"));
+    if (counts.r) parts.push(counts.r + (counts.r === 1 ? " resource pack" : " resource packs"));
+    if (counts.s) parts.push(counts.s + (counts.s === 1 ? " shader" : " shaders"));
+    var me = os();
+    app.innerHTML =
+      '<section class="hero"><div><p class="kicker">Someone shared a modpack with you</p><h1>' + esc(name) + '</h1>' +
+      '<p class="meta">' + esc(parts.join(", ")) + ', for any launcher' + (live ? '<span class="live"><i></i>Live: stays in sync with your friend</span>' : '') + '</p></div>' +
+      '<div class="acts"><button class="btn go" id="open">Open in ModHub</button><button class="btn ghost" id="copy">Copy link</button></div></section>' +
+      '<div class="help" id="help"><b>Didn\'t open?</b><ol>' +
+      '<li>If ModHub is open already, just switch to it. It will offer to open this pack.</li>' +
+      '<li>Make sure you have ModHub 4.2.1 or newer.</li>' +
+      '<li>Still nothing? In ModHub, open <b>Share</b>, then <b>Open a shared one</b>, and paste. The link is already copied.</li></ol></div>' +
+      '<p class="get">Don\'t have ModHub yet? ' + (me ? '<a href="' + DL + me.file + '">Download it for ' + me.name + '</a>, free.' : '<a href="../#download">Get it free</a> on Windows, Mac or Linux.') +
+      ' Then click Open in ModHub again.</p>' +
+      '<h2>What\'s in it</h2><ul class="mods" id="mods">' +
+      items.map(function (x, i) { return '<li class="mod" style="--i:' + Math.min(i, 40) + '" data-id="' + esc(x.slice(1)) + '"><span class="ph"></span><div><b>' + esc(x.slice(1)) + '</b><small>' + KINDS[x[0]] + '</small></div></li>'; }).join("") +
+      '</ul>';
+    var link = location.origin + location.pathname + "#" + code;
+    document.getElementById("open").onclick = async function () {
+      try { await navigator.clipboard.writeText(link); } catch (e) {}  // so ModHub can still find it if the link doesn't open
+      location.href = "modhub://open/" + code;
+      setTimeout(function () { document.getElementById("help").classList.add("on"); }, 1600);
+    };
+    document.getElementById("copy").onclick = async function (e) {
+      try { await navigator.clipboard.writeText(link); e.target.textContent = "Copied"; } catch (err) { e.target.textContent = "Couldn't copy"; }
+      setTimeout(function () { e.target.textContent = "Copy link"; }, 1800);
+    };
+    // names and icons from Modrinth
+    var ids = items.map(function (x) { return x.slice(1); });
+    for (var i = 0; i < ids.length; i += 80) {
+      (function (chunk) {
+        fetch("https://api.modrinth.com/v2/projects?ids=" + encodeURIComponent(JSON.stringify(chunk)))
+          .then(function (r) { return r.ok ? r.json() : []; })
+          .then(function (list) {
+            list.forEach(function (p) {
+              var li = document.querySelector('.mod[data-id="' + CSS.escape(p.id) + '"]');
+              if (!li) return;
+              var a = document.createElement("a");
+              a.className = "mod"; a.style.cssText = li.style.cssText; a.dataset.id = p.id;
+              a.href = "https://modrinth.com/" + (p.project_type || "mod") + "/" + encodeURIComponent(p.slug || p.id);
+              a.target = "_blank"; a.rel = "noopener";
+              a.innerHTML = (p.icon_url ? '<img src="' + esc(p.icon_url) + '" alt="" loading="lazy">' : '<span class="ph"></span>') +
+                '<div><b>' + esc(p.title) + '</b><small>' + esc(p.description || KINDS[li.querySelector("small").textContent] || "") + '</small></div>';
+              li.replaceWith(a);
+            });
+          }).catch(function () {});
+      })(ids.slice(i, i + 80));
+    }
+  }
+
+  (async function () {
+    try {
+      if (code.indexOf("MH1L-") === 0) {
+        try { render(await liveGet(code.slice(5)), true); }
+        catch (e) {
+          if (e.message === "gone") return fail("This pack isn't shared any more", "Your friend stopped sharing it live. Ask them for a new link.");
+          render({ n: "A live modpack", m: [] }, true);
+          document.getElementById("mods").outerHTML = '<p class="get">Open it in ModHub to see what\'s in it.</p>';
+        }
+      } else {
+        render(await decode(code), false);
+      }
+    } catch (e) {
+      fail("This link doesn't work", "Part of it may have been cut off. Ask your friend to copy the link again from ModHub's Share window.");
+    }
+  })();
+})();
+</script>
+</body>
+</html>
