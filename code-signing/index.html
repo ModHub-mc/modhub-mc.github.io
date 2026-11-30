@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code signing policy · ModHub</title>
+<meta name="description" content="How ModHub's Windows releases are built and signed.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0b0d;--card:#131316;--line:#1f1f25;--text:#f3f1ef;--muted:#a9a6ad;--faint:#77747d;--pink:#ff8593}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1000px 500px at 50% -220px,rgba(215,38,61,.18),transparent 70%),var(--bg);color:var(--muted);font:16px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--pink)}
+  .top{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:22px 24px;text-decoration:none;color:var(--text);font:800 19px 'Bricolage Grotesque',sans-serif}
+  .top img{width:30px;height:30px;border-radius:8px}
+  main{max-width:760px;margin:0 auto;padding:24px 24px 90px}
+  h1{margin:20px 0 8px;color:var(--text);font:800 clamp(36px,6vw,54px)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-1.4px}
+  .lede{font-size:18px;margin:0 0 34px}
+  h2{margin:40px 0 10px;color:var(--text);font:800 22px 'Bricolage Grotesque',sans-serif;letter-spacing:-.3px}
+  b,strong{color:var(--text)}
+  ul{padding-left:22px} li{margin:6px 0}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--text);font-weight:600}
+  .foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--faint)}
+  .foot a{color:var(--muted);margin-right:18px}
+</style>
+</head>
+<body>
+<a class="top" href="../"><img src="../icon.png" alt="">ModHub</a>
+<main>
+
+<h1>Code signing policy</h1>
+<p class="lede">ModHub is applying to the SignPath Foundation's free code signing program for open source projects.</p>
+<div class="box">Once approved, Windows releases will use free code signing provided by <a href="https://signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>.</div>
+
+<h2>How releases are made</h2>
+<ul>
+<li>ModHub is open source under the <a href="https://github.com/stefantay25-ux/modhub/blob/main/LICENSE">MIT licence</a>. All of its code is in the public <a href="https://github.com/stefantay25-ux/modhub">GitHub repository</a>.</li>
+<li>Every release is built automatically by GitHub Actions from that public code. Nothing is built or changed by hand.</li>
+<li>Each build is scanned by Microsoft Defender and ClamAV before it's published.</li>
+<li>Only ModHub's own program files are signed. Third-party files that come with it are not signed as ModHub's.</li>
+<li>Every signing request is approved by hand before a release goes out.</li>
+</ul>
+
+<h2>Team and roles</h2>
+<table>
+<tr><th>Role</th><th>Who</th></tr>
+<tr><td>Committers and reviewers</td><td><a href="https://github.com/stefantay25-ux">stefantay25-ux</a></td></tr>
+<tr><td>Approvers</td><td><a href="https://github.com/stefantay25-ux">stefantay25-ux</a></td></tr>
+</table>
+<p>Everyone on the team uses two-factor authentication for GitHub and SignPath.</p>
+
+<h2>Privacy</h2>
+<p>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. The services ModHub connects to, and why, are listed in the <a href="../privacy/">privacy policy</a>.</p>
+
+<h2>Reporting a problem</h2>
+<p>If you think a signed ModHub file has been tampered with, or something about a release looks wrong, please report it on <a href="https://github.com/stefantay25-ux/modhub/issues">GitHub</a>. Signing stops until it's investigated.</p>
+
+<p class="foot"><a href="../">Home</a><a href="../privacy/">Privacy</a><a href="../code-signing/">Code signing policy</a><a href="https://github.com/stefantay25-ux/modhub">Source code</a></p>
+</main>
+</body>
+</html>
