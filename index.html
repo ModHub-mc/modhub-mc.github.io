@@ -363,6 +363,20 @@ html{scroll-behavior:smooth}
 .words-p .ln:last-child span{color:transparent}
 .step{min-height:64vh}
 @media (max-width:900px){.step{min-height:58vh}}
+
+/* mobile fixes (Dec 2026) */
+.cmp thead th:first-child{position:sticky;left:0;z-index:2;background:#131316}
+@media (max-width:900px){
+  .tour-media{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+  .step:not(.on) h3{transform:none}
+}
+@media (max-width:860px){
+  .cmp{min-width:640px;font-size:13.5px}
+  .cmp tbody th{width:42%;min-width:170px;box-shadow:6px 0 10px -6px rgba(0,0,0,.6)}
+  .cmp th,.cmp td{padding:13px 10px}
+  .cmp-ic{width:26px;height:26px;margin-right:8px}
+  .drop.seen .ch{animation-duration:.45s;animation-delay:calc(var(--ci) * 9ms)}
+}
 /* headings drop in like blocks */
 .drop .w{display:inline-block;white-space:nowrap}
 .drop .ch{display:inline-block;opacity:0;transform:translateY(-.7em) rotate(var(--cr));}
@@ -1281,7 +1295,7 @@ html{scroll-behavior:smooth}
     h.classList.add("drop");
   });
   if ("IntersectionObserver" in window) {
-    var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); sio.unobserve(e.target); } }); }, { threshold: .3 });
+    var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); sio.unobserve(e.target); } }); }, matchMedia("(max-width:860px)").matches ? { threshold: 0, rootMargin: "0px 0px -8% 0px" } : { threshold: .3 });
     document.querySelectorAll(".reel, .words, .drop").forEach(function (el) { sio.observe(el); });
   } else document.querySelectorAll(".reel, .words, .drop").forEach(function (el) { el.classList.add("seen"); });
   // cards lean toward the mouse
