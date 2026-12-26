@@ -41,14 +41,16 @@
 <table>
 <tr><th>Service</th><th>Why</th></tr>
 <tr><td><b>Modrinth</b><br>api.modrinth.com, cdn.modrinth.com</td><td>Searching for mods, downloading them, checking for mod updates, and showing mod pages and icons.</td></tr>
-<tr><td><b>GitHub</b><br>github.com, api.github.com, raw.githubusercontent.com</td><td>Checking for and downloading new versions of ModHub, and showing announcements. This happens when ModHub opens and every 30 minutes while it's open.</td></tr>
-<tr><td><b>Minecraft mod loaders</b><br>Fabric, Quilt, Forge, NeoForge, Prism Launcher</td><td>Getting the list of Minecraft versions and loader versions, so mods go into the right setup.</td></tr>
+<tr><td><b>GitHub</b><br>github.com, api.github.com, raw.githubusercontent.com</td><td>Checking for and downloading new versions of ModHub, and showing announcements. This happens when ModHub opens and from time to time while it's open.</td></tr>
+<tr><td><b>Minecraft and mod loaders</b><br>Mojang, Fabric, Quilt, Forge, NeoForge, Prism Launcher</td><td>Getting the list of Minecraft versions and loader versions, so mods go into the right setup.</td></tr>
 <tr><td><b>Live packs server</b> (only if you use live packs)</td><td>When you share a pack as a live pack, its name and its list of Modrinth mod IDs are kept there so your friends' ModHub can follow it. Nothing else is stored. Stopping sharing deletes it.</td></tr>
+<tr><td><b>Popular mods tally</b> (only if you turn on "Count my mods")<br>abacus.jasoncameron.dev</td><td>Adds 1 to an anonymous count for each of your mods, once. Nothing about you or your modpack is sent.</td></tr>
+<tr><td><b>Porting a mod</b> (only if you use it)</td><td>The mod's public source code is downloaded from where its author keeps it, usually GitHub, and Java from Adoptium. If you add your own Google Gemini key, parts of that mod's code are sent to Google to update it. Your key stays on your computer and is only sent to Google.</td></tr>
 </table>
 
 <h2>What stays on your computer</h2>
 <ul>
-<li><b>Your library, settings and backups</b> are kept in a ModHub folder in your home folder (<code>.modhub</code>). They're never uploaded.</li>
+<li><b>Your modpacks, settings and backups</b> are kept in a ModHub folder in your home folder (<code>.modhub</code>). They're never uploaded.</li>
 <li><b>Crash reports and game logs</b> are read on your computer to find and fix problems. They're never sent anywhere.</li>
 <li><b>Copied pack links:</b> when you switch to ModHub, it checks your clipboard for a ModHub pack link so it can offer to open it. The check happens on your computer, nothing is sent or saved, and you can turn it off in the Share window.</li>
 </ul>
@@ -61,7 +63,7 @@
 
 <h2>Questions</h2>
 <p>Ask on <a href="https://github.com/stefantay25-ux/modhub/issues">GitHub</a> or through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfr7eC2w3CBt4tsUzoP8z1lz5s0Z467mfUoRPbQw2P4ZA25KQ/viewform">feedback form</a>. ModHub's code is public, so anyone can check what it does.</p>
-<p style="color:var(--faint);font-size:14px">Last updated 30 November 2026.</p>
+<p style="color:var(--faint);font-size:14px">Last updated 26 December 2026.</p>
 
 <p class="foot"><a href="../">Home</a><a href="../privacy/">Privacy</a><a href="../code-signing/">Code signing policy</a><a href="https://github.com/stefantay25-ux/modhub">Source code</a></p>
 </main>
